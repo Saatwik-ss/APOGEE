@@ -1,0 +1,103 @@
+name,n,policy,mul,cycles,instructions,outputs,fault,ipc,register_bits,memory_bits,named_nets,selectors
+ring,1,slot,serial,99,99,[17],False,1.0,223,20480,147,81
+parallel,1,slot,serial,244,52,[40869],False,0.21311475409836064,223,20480,147,81
+euclid,1,slot,serial,57,57,[12],False,1.0,223,20480,147,81
+ring,1,slot,parallel,99,99,[17],False,1.0,164,20480,125,62
+parallel,1,slot,parallel,52,52,[40869],False,1.0,164,20480,125,62
+euclid,1,slot,parallel,57,57,[12],False,1.0,164,20480,125,62
+ring,1,skip,serial,99,99,[17],False,1.0,223,20480,150,85
+parallel,1,skip,serial,244,52,[40869],False,0.21311475409836064,223,20480,150,85
+euclid,1,skip,serial,57,57,[12],False,1.0,223,20480,150,85
+ring,1,skip,parallel,99,99,[17],False,1.0,164,20480,128,66
+parallel,1,skip,parallel,52,52,[40869],False,1.0,164,20480,128,66
+euclid,1,skip,parallel,57,57,[12],False,1.0,164,20480,128,66
+ring,1,relay,serial,99,99,[17],False,1.0,223,20480,150,85
+parallel,1,relay,serial,244,52,[40869],False,0.21311475409836064,223,20480,150,85
+euclid,1,relay,serial,57,57,[12],False,1.0,223,20480,150,85
+ring,1,relay,parallel,99,99,[17],False,1.0,164,20480,128,66
+parallel,1,relay,parallel,52,52,[40869],False,1.0,164,20480,128,66
+euclid,1,relay,parallel,57,57,[12],False,1.0,164,20480,128,66
+ring,2,slot,serial,231,181,[33],False,0.7835497835497836,362,20480,197,125
+parallel,2,slot,serial,422,104,"[40869, 40869]",False,0.24644549763033174,362,20480,197,125
+euclid,2,slot,serial,113,58,[12],False,0.5132743362831859,362,20480,197,125
+atomic,2,slot,serial,34,26,[2],False,0.7647058823529411,362,20480,197,125
+ring,2,slot,parallel,231,181,[33],False,0.7835497835497836,303,20480,168,99
+parallel,2,slot,parallel,104,104,"[40869, 40869]",False,1.0,303,20480,168,99
+euclid,2,slot,parallel,113,58,[12],False,0.5132743362831859,303,20480,168,99
+atomic,2,slot,parallel,34,26,[2],False,0.7647058823529411,303,20480,168,99
+ring,2,skip,serial,181,181,[33],False,1.0,362,20480,205,134
+parallel,2,skip,serial,439,104,"[40869, 40869]",False,0.23690205011389523,362,20480,205,134
+euclid,2,skip,serial,58,58,[12],False,1.0,362,20480,205,134
+atomic,2,skip,serial,26,26,[2],False,1.0,362,20480,205,134
+ring,2,skip,parallel,181,181,[33],False,1.0,303,20480,176,108
+parallel,2,skip,parallel,104,104,"[40869, 40869]",False,1.0,303,20480,176,108
+euclid,2,skip,parallel,58,58,[12],False,1.0,303,20480,176,108
+atomic,2,skip,parallel,26,26,[2],False,1.0,303,20480,176,108
+ring,2,relay,serial,181,181,[33],False,1.0,362,20480,205,134
+parallel,2,relay,serial,439,104,"[40869, 40869]",False,0.23690205011389523,362,20480,205,134
+euclid,2,relay,serial,58,58,[12],False,1.0,362,20480,205,134
+atomic,2,relay,serial,26,26,[2],False,1.0,362,20480,205,134
+ring,2,relay,parallel,181,181,[33],False,1.0,303,20480,176,108
+parallel,2,relay,parallel,104,104,"[40869, 40869]",False,1.0,303,20480,176,108
+euclid,2,relay,parallel,58,58,[12],False,1.0,303,20480,176,108
+atomic,2,relay,parallel,26,26,[2],False,1.0,303,20480,176,108
+ring,4,slot,serial,717,345,[65],False,0.4811715481171548,640,20480,303,219
+parallel,4,slot,serial,844,208,"[40869, 40869, 40869, 40869]",False,0.24644549763033174,640,20480,303,219
+euclid,4,slot,serial,225,60,[12],False,0.26666666666666666,640,20480,303,219
+atomic,4,slot,serial,66,28,[2],False,0.42424242424242425,640,20480,303,219
+pipeline,4,slot,serial,307,112,[204],False,0.36482084690553745,640,20480,303,219
+ring,4,slot,parallel,717,345,[65],False,0.4811715481171548,581,20480,260,179
+parallel,4,slot,parallel,208,208,"[40869, 40869, 40869, 40869]",False,1.0,581,20480,260,179
+euclid,4,slot,parallel,225,60,[12],False,0.26666666666666666,581,20480,260,179
+atomic,4,slot,parallel,66,28,[2],False,0.42424242424242425,581,20480,260,179
+pipeline,4,slot,parallel,179,112,[204],False,0.6256983240223464,581,20480,260,179
+ring,4,skip,serial,345,345,[65],False,1.0,640,20480,327,244
+parallel,4,skip,serial,875,208,"[40869, 40869, 40869, 40869]",False,0.2377142857142857,640,20480,327,244
+euclid,4,skip,serial,60,60,[12],False,1.0,640,20480,327,244
+atomic,4,skip,serial,28,28,[2],False,1.0,640,20480,327,244
+pipeline,4,skip,serial,216,112,[204],False,0.5185185185185185,640,20480,327,244
+ring,4,skip,parallel,345,345,[65],False,1.0,581,20480,284,204
+parallel,4,skip,parallel,208,208,"[40869, 40869, 40869, 40869]",False,1.0,581,20480,284,204
+euclid,4,skip,parallel,60,60,[12],False,1.0,581,20480,284,204
+atomic,4,skip,parallel,28,28,[2],False,1.0,581,20480,284,204
+pipeline,4,skip,parallel,112,112,[204],False,1.0,581,20480,284,204
+ring,4,relay,serial,345,345,[65],False,1.0,640,20480,327,244
+parallel,4,relay,serial,875,208,"[40869, 40869, 40869, 40869]",False,0.2377142857142857,640,20480,327,244
+euclid,4,relay,serial,60,60,[12],False,1.0,640,20480,327,244
+atomic,4,relay,serial,28,28,[2],False,1.0,640,20480,327,244
+pipeline,4,relay,serial,215,112,[204],False,0.5209302325581395,640,20480,327,244
+ring,4,relay,parallel,345,345,[65],False,1.0,581,20480,284,204
+parallel,4,relay,parallel,208,208,"[40869, 40869, 40869, 40869]",False,1.0,581,20480,284,204
+euclid,4,relay,parallel,60,60,[12],False,1.0,581,20480,284,204
+atomic,4,relay,parallel,28,28,[2],False,1.0,581,20480,284,204
+pipeline,4,relay,parallel,112,112,[204],False,1.0,581,20480,284,204
+ring,8,slot,serial,2457,673,[129],False,0.2739112739112739,1196,20480,539,431
+parallel,8,slot,serial,1688,416,"[40869, 40869, 40869, 40869, 40869, 40869, 40869, 40869]",False,0.24644549763033174,1196,20480,539,431
+euclid,8,slot,serial,449,64,[12],False,0.14253897550111358,1196,20480,539,431
+atomic,8,slot,serial,130,32,[2],False,0.24615384615384617,1196,20480,539,431
+pipeline,8,slot,serial,483,116,[204],False,0.2401656314699793,1196,20480,539,431
+ring,8,slot,parallel,2457,673,[129],False,0.2739112739112739,1137,20480,468,363
+parallel,8,slot,parallel,416,416,"[40869, 40869, 40869, 40869, 40869, 40869, 40869, 40869]",False,1.0,1137,20480,468,363
+euclid,8,slot,parallel,449,64,[12],False,0.14253897550111358,1137,20480,468,363
+atomic,8,slot,parallel,130,32,[2],False,0.24615384615384617,1137,20480,468,363
+pipeline,8,slot,parallel,355,116,[204],False,0.3267605633802817,1137,20480,468,363
+ring,8,skip,serial,673,673,[129],False,1.0,1196,20480,619,512
+parallel,8,skip,serial,1747,416,"[40869, 40869, 40869, 40869, 40869, 40869, 40869, 40869]",False,0.23812249570692615,1196,20480,619,512
+euclid,8,skip,serial,64,64,[12],False,1.0,1196,20480,619,512
+atomic,8,skip,serial,32,32,[2],False,1.0,1196,20480,619,512
+pipeline,8,skip,serial,220,116,[204],False,0.5272727272727272,1196,20480,619,512
+ring,8,skip,parallel,673,673,[129],False,1.0,1137,20480,548,444
+parallel,8,skip,parallel,416,416,"[40869, 40869, 40869, 40869, 40869, 40869, 40869, 40869]",False,1.0,1137,20480,548,444
+euclid,8,skip,parallel,64,64,[12],False,1.0,1137,20480,548,444
+atomic,8,skip,parallel,32,32,[2],False,1.0,1137,20480,548,444
+pipeline,8,skip,parallel,116,116,[204],False,1.0,1137,20480,548,444
+ring,8,relay,serial,673,673,[129],False,1.0,1196,20480,619,512
+parallel,8,relay,serial,1747,416,"[40869, 40869, 40869, 40869, 40869, 40869, 40869, 40869]",False,0.23812249570692615,1196,20480,619,512
+euclid,8,relay,serial,64,64,[12],False,1.0,1196,20480,619,512
+atomic,8,relay,serial,32,32,[2],False,1.0,1196,20480,619,512
+pipeline,8,relay,serial,219,116,[204],False,0.5296803652968036,1196,20480,619,512
+ring,8,relay,parallel,673,673,[129],False,1.0,1137,20480,548,444
+parallel,8,relay,parallel,416,416,"[40869, 40869, 40869, 40869, 40869, 40869, 40869, 40869]",False,1.0,1137,20480,548,444
+euclid,8,relay,parallel,64,64,[12],False,1.0,1137,20480,548,444
+atomic,8,relay,parallel,32,32,[2],False,1.0,1137,20480,548,444
+pipeline,8,relay,parallel,116,116,[204],False,1.0,1137,20480,548,444

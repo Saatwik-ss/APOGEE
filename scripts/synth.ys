@@ -1,0 +1,9 @@
+read_verilog rtl/apogee.v
+hierarchy -check -top apogee
+proc
+opt
+check -assert
+synth -top apogee
+check -assert
+stat
+write_json results/apogee.json
