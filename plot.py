@@ -37,3 +37,7 @@ b.set(title='Boolean depth before technology mapping',xlabel='Contexts  (skip an
 b.legend(frameon=False,ncols=2,loc='lower center')
 
 fig.savefig("results/figure.svg",metadata={'Date':None})
+
+# Normalize path whitespace for clean text diffs across plotting backends.
+svg = Path("results/figure.svg")
+svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines())+"\n")
