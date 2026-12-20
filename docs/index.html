@@ -1,18 +1,69 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>APOGEE-16 — Processor simulation</title>
-<style>
-:root{font-family:system-ui,sans-serif;color:#eff3ff;background:#10111d}*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:auto;padding:36px 22px 70px}a{color:#ffcb87}nav{display:flex;justify-content:space-between;gap:20px;font-weight:700}h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:1;margin:80px 0 20px}h2{margin-top:55px}.lead{font-size:1.35rem;max-width:760px;color:#c6c6db}.tag{color:#ffa96e;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:38px 0}.card,.panel{background:#1c2032;border:1px solid #42465e;border-radius:16px;padding:22px}.card strong{font-size:2rem;display:block;color:#ffba7a}.card span,.note{color:#b8bad0}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}select{font:inherit;background:#16192a;color:white;border:1px solid #77768d;border-radius:8px;padding:9px}.row{margin:20px 0}.row label{display:flex;justify-content:space-between;margin-bottom:6px}.track{background:#363a50;border-radius:9px;height:22px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#e77a52,#ffc17a)}img{width:100%;background:white;border-radius:12px;padding:12px}code{background:#292e43;padding:3px 6px;border-radius:4px}footer{margin-top:50px;color:#b8bad0}
-</style>
-<main><nav><span>APOGEE-16</span><a href="https://github.com/Saatwik-ss/APOGEE" id="repo">Source repository ↗</a></nav>
-<p class="tag" style="margin-top:80px">Processor · messaging · scheduling</p><h1>What should the next context be?</h1>
-<p class="lead">A 16-bit interleaved soft processor compares slot, skip, and receiver relay scheduling across four context counts and two multiplier designs.</p>
-<div class="grid"><div class="card"><strong>24</strong><span>processor organizations</span></div><div class="card"><strong>30,446</strong><span>active simulation clocks checked</span></div><div class="card"><strong>3</strong><span>scheduling policies</span></div></div>
-<h2>Explore the logic replay</h2><div class="panel"><div class="controls"><label for="contexts">Contexts</label><select id="contexts"><option>1</option><option>2</option><option selected>4</option><option>8</option></select><label for="mul">Multiplier</label><select id="mul"><option value="serial">Serial</option><option value="parallel">Parallel</option></select><label for="metric">Metric</label><select id="metric"><option value="cycles">Aggregate clocks</option><option value="max_levels">Primitive depth</option></select></div><div id="chart"></div><p class="note">Bars use the checked-in Boolean logic replay. Cycle totals combine the replay cases. Primitive depth is an abstract logic measure; neither determines physical clock speed.</p></div>
-<h2>See the tradeoff</h2><img src="figure.svg" alt="APOGEE simulation clock counts and primitive depth"><p class="note">Receiver priority can save a clock in a stream pipeline but adds selector logic. A parallel multiplier reduces clocks while deepening the logic.</p>
-<h2>Run the simulation</h2><p>From the repository root:</p><p><code>python build.py</code><br><br><code>python bench.py</code><br><br><code>python gatecheck.py</code></p><p><a href="https://github.com/Saatwik-ss/APOGEE#readme" id="readme">Architecture, ISA, and source ↗</a></p><footer>APOGEE-16 · Experimental soft core</footer></main>
-<script>
-const chart=document.querySelector('#chart'),controls=['contexts','mul','metric'].map(id=>document.getElementById(id));
-fetch('logic.csv').then(r=>r.text()).then(t=>{let [head,...lines]=t.trim().split(/\r?\n/),keys=head.split(','),rows=lines.map(l=>Object.fromEntries(l.split(',').map((v,i)=>[keys[i],v])));
-function render(){let [n,mul,metric]=controls.map(x=>x.value),subset=rows.filter(x=>x.n===n&&x.mul===mul),max=Math.max(...subset.map(x=>+x[metric]));chart.replaceChildren(...subset.map(x=>{let row=document.createElement('div');row.className='row';let label=document.createElement('label');label.textContent=x.policy[0].toUpperCase()+x.policy.slice(1);let value=document.createElement('b');value.textContent=(+x[metric]).toLocaleString();label.append(value);let track=document.createElement('div');track.className='track';let bar=document.createElement('div');bar.className='bar';bar.style.width=(100*(+x[metric])/max)+'%';track.append(bar);row.append(label,track);return row}));}controls.forEach(x=>x.addEventListener('change',render));render();}).catch(()=>chart.textContent='Result data could not be loaded.');
-</script></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>APOGEE-16 · Instruction replay</title>
+  <meta name="description" content="Compare three scheduling policies on a simulated 16-bit processor. Step through a shared clock to inspect each instruction.">
+  <link rel="stylesheet" href="timing.css">
+  <script defer src="timing.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="42" height="32" viewBox="0 0 42 32" fill="currentColor"><path d="M0 30 16 2h7L7 30zm11 0L25 5l4 7-11 18zm12 0 8-14 9 14z"/></svg>APOGEE<span>16</span></div>
+  <nav><a href="#bench">Benchmarks</a><a href="https://github.com/Saatwik-ss/APOGEE/blob/main/docs/ISA.md">ISA ↗</a><a href="https://github.com/Saatwik-ss/APOGEE">GitHub ↗</a></nav>
+</header>
+<main>
+  <h1>Instruction replay</h1>
+  <p class="intro">Compare three schedulers on the same 16-bit processor. Each mark shows a context issuing one instruction. Drag across a trace to inspect a clock.</p>
+  <p role="status" id="loading">Reading the simulator traces…</p>
+  <noscript>Enable JavaScript to step through the recorded runs.</noscript>
+  <div hidden id="lab">
+    <section aria-label="Replay controls">
+      <div class="config">
+        <label>Program
+          <select id="program">
+            <option value="pipeline">Stream pipeline</option><option value="ring">Message ring</option>
+            <option value="euclid">Euclid’s algorithm</option><option value="atomic">Atomic lock</option><option value="parallel">Recurrence loops</option>
+          </select>
+        </label>
+        <label>Contexts<select id="n"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+        <label>Multiplier<select id="mul"><option value="serial">Serial</option><option value="parallel">Parallel</option></select></label>
+        <div class="transport">
+          <button id="play"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M2 0 14 7 2 14Z"/></svg><span>Play</span></button>
+          <button id="prev" title="Previous clock" aria-label="Previous clock"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h2v12H1zm13 0L5 8l9 6z"/></svg></button>
+          <button id="next" title="Next clock" aria-label="Next clock"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13 2h2v12h-2zM2 2l9 6-9 6z"/></svg></button>
+          <label class="clock">Clock <input type="number" min="0" id="clock" value="24"></label>
+        </div>
+      </div>
+      <div class="scope">
+        <div class="ruler"><span>Policy</span><div id="ticks"></div><span>At cursor</span></div>
+        <div id="lanes"></div>
+        <div id="cursor" aria-hidden="true"></div>
+        <input type="range" id="seek" min="0" value="24" aria-label="Inspect clock">
+      </div>
+      <div class="guide"><div id="legend"></div><span id="example"></span></div>
+    </section>
+    <section id="bench">
+      <h2>Scheduling cost</h2>
+      <p id="finding"></p>
+      <table>
+        <thead><tr><th>Policy</th><th>Program<br>clocks</th><th>Idle<br>clocks</th><th>Instr. per<br>clock</th><th>Suite<br>clocks</th><th>Logic<br>levels</th></tr></thead>
+        <tbody id="totals"></tbody>
+      </table>
+      <p class="note" id="note"></p>
+      <dl>
+        <div><dt>Slot</dt><dd>Gives each context a turn in order. A blocked context leaves its clock unused.</dd></div>
+        <div><dt>Skip</dt><dd>Scans forward to the first context ready to issue an instruction.</dd></div>
+        <div><dt>Relay</dt><dd>After a send, gives the recipient priority for one clock if it can run.</dd></div>
+      </dl>
+    </section>
+    <section class="run">
+      <h2>Reproduce this run</h2><p id="runNote"></p>
+      <pre id="command"></pre>
+    </section>
+  </div>
+</main>
+<footer><a href="https://github.com/Saatwik-ss/APOGEE/blob/main/results/sweep.csv">Program results ↗</a><a href="https://github.com/Saatwik-ss/APOGEE/blob/main/results/logic.csv">Logic replay ↗</a><a href="https://github.com/Saatwik-ss/APOGEE/blob/main/rtl/apogee.v">Verilog ↗</a></footer>
+</body>
+</html>
