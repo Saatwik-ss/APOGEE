@@ -1,5 +1,7 @@
 # APOGEE-16
 
+[Interactive simulation showcase](https://saatwik-ss.github.io/APOGEE/)
+
 **Does forwarding a scheduling opportunity to a message recipient justify the extra selection logic in a small programmable processor?**
 
 APOGEE is a single-issue, interleaved 16-bit processor with a custom 32-bit instruction encoding, per-context mailboxes, a shared scratchpad, atomic exchange, branches, subroutines and ready/valid streams. One source generates 24 organizations. The default has four contexts, bounded receiver priority and a shared 16-step multiplier. It is an experimental soft core intended for synthesis. Verification here used software and a local Boolean backend.
